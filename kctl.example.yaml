@@ -1,0 +1,36 @@
+# kctl configuration
+# Copy to ~/.kctl.yaml and edit with your settings
+#
+# Profiles let you save configs for different clusters/nodes.
+# Switch between them with: kctl use-profile <name>
+
+active_profile: default
+
+[default]
+  server: 127.0.0.1
+  port: 10250
+  namespace: default
+  # http: true
+
+  # Authentication (uncomment one method):
+
+  # Option 1: Bearer token
+  # token: eyJhbGciOiJSUzI1NiIs...
+
+  # Option 2: Token file
+  # token-file: /var/run/secrets/kubernetes.io/serviceaccount/token
+
+  # Option 3: Client certificates
+  # cacert: /etc/kubernetes/pki/ca.crt
+  # cert: /var/lib/kubelet/pki/kubelet-client-current.pem
+  # key: /var/lib/kubelet/pki/kubelet-client-current.pem
+
+  # Option 4: KubeConfig
+  # kubeconfig: ~/.kube/config
+
+# Example: additional profile for a staging cluster
+# [staging]
+#   server: 10.0.1.50
+#   port: 10250
+#   namespace: staging
+#   token-file: /path/to/staging-token
